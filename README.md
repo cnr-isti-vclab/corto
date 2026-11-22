@@ -89,6 +89,10 @@ Using cmake:
 	cmake ./
 	make
 
+Run the C++ tests from the build directory with:
+
+	ctest --output-on-failure
+
 
 ## Tools
 

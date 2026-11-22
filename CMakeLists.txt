@@ -130,3 +130,11 @@ if (BUILD_CORTO_EXE)
 		LIBRARY DESTINATION lib
 		ARCHIVE DESTINATION lib)
 endif()
+
+include(CTest)
+if (BUILD_TESTING)
+	add_executable(corto_codec_tests test/codec_tests.cpp)
+	target_link_libraries(corto_codec_tests PRIVATE corto)
+	add_test(NAME corto_codec_tests
+		COMMAND corto_codec_tests "${CMAKE_CURRENT_SOURCE_DIR}/test/avatar.crt")
+endif()
